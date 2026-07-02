@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bollinger — a universal editorial theme</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bollinger.css">
+<style>
+  /* page-local helpers for the docs only */
+  .swatch { height: 64px; border-radius: var(--radius); border: 1px solid var(--rule); display: flex; align-items: flex-end; padding: 6px 8px; }
+  .swatch span { font-family: var(--mono); font-size: 0.6rem; background: rgba(253,251,247,.85); padding: 1px 5px; border-radius: 2px; color: var(--ink-soft); }
+  .demo-block { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.75rem; margin: 1rem 0; }
+  .demo-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .usage { font-family: var(--mono); font-size: 0.72rem; background: var(--code-bg); color: var(--code-fg); padding: 0.9rem 1.1rem; border-radius: var(--radius); overflow-x: auto; margin-top: 0.75rem; line-height: 1.7; }
+  .usage .t { color: var(--code-keyword); }
+  .usage .a { color: var(--code-string); }
+</style>
+</head>
+<body class="bollinger-texture">
+
+<div class="b-wide">
+
+  <!-- HERO -->
+  <header class="b-header b-header--center b-header--ruled">
+    <div class="b-eyebrow b-eyebrow--bar b-fade b-fade-1" style="justify-content:center;">Universal Editorial Theme</div>
+    <h1 class="b-display b-fade b-fade-2" style="margin:1rem 0;">Bollinger</h1>
+    <div class="b-rule--gold b-fade b-fade-3"></div>
+    <p class="b-lead b-fade b-fade-3" style="max-width:600px;margin:1rem auto 0;">A drop-in stylesheet for building any page with warm ivory, deep burgundy, and classical serif typography. <em>This page is built entirely with it.</em></p>
+  </header>
+
+  <!-- QUICK START -->
+  <div class="b-section-title"><span>Quick Start</span></div>
+  <div class="b-panel">
+    <p class="b-prose b-center">Two links in your <code>&lt;head&gt;</code>, then semantic HTML with <code>b-</code> classes. No build step, no dependencies.</p>
+    <div class="usage"><span class="t">&lt;link</span> <span class="a">rel="stylesheet" href="bollinger.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;link</span> <span class="a">href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Lato:wght@300;400;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"</span><span class="t">&gt;</span></div>
+    <p class="b-caption b-center b-mt-2">Add <code>class="bollinger-texture"</code> to <code>&lt;body&gt;</code> for the embossed chevron background. The forced-dark-mode fix and <code>overflow-x</code> guard are baked in.</p>
+  </div>
+
+  <!-- COLOR -->
+  <div class="b-section-head"><span class="b-idx">01</span><h2 class="b-h2">Palette</h2></div>
+  <div class="b-grid b-grid-4">
+    <div class="swatch" style="background:#f5f0e8"><span>--bg</span></div>
+    <div class="swatch" style="background:#fdfbf7"><span>--surface</span></div>
+    <div class="swatch" style="background:#ebe5da"><span>--bg-deep</span></div>
+    <div class="swatch" style="background:#1c1714"><span style="color:#f5f0e8;background:rgba(0,0,0,.3)">--ink</span></div>
+    <div class="swatch" style="background:#6b1d2a"><span style="color:#f5f0e8;background:rgba(0,0,0,.3)">--burgundy</span></div>
+    <div class="swatch" style="background:#4e1520"><span style="color:#f5f0e8;background:rgba(0,0,0,.3)">--burgundy-deep</span></div>
+    <div class="swatch" style="background:#b8a07a"><span>--gold</span></div>
+    <div class="swatch" style="background:#d4b886"><span>--gold-bright</span></div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="b-section-head"><span class="b-idx">02</span><h2 class="b-h2">Typography</h2></div>
+  <div class="demo-block">
+    <div class="b-eyebrow">Eyebrow label · b-eyebrow</div>
+    <h1 class="b-h1 b-mt-2">Heading one in Cormorant</h1>
+    <h2 class="b-h2 b-mt-2">Heading two</h2>
+    <h3 class="b-h3 b-mt-1">Heading three</h3>
+    <p class="b-lead b-mt-2">A lead paragraph in serif — used for opening statements and <em>emphasis that matters</em>.</p>
+    <p class="b-prose b-mt-2">Body prose in serif at a comfortable measure, with <strong>bold for weight</strong> and <em>italic burgundy for accent</em>. The combination reads like an editorial, not a dashboard.</p>
+    <p class="b-caption b-mt-2">A caption in italic serif · b-caption</p>
+    <p class="b-mono b-mt-1">monospace metadata · b-mono</p>
+  </div>
+
+  <!-- CARDS -->
+  <div class="b-section-head"><span class="b-idx">03</span><h2 class="b-h2">Cards &amp; Panels</h2></div>
+  <div class="b-grid b-grid-2">
+    <div class="b-card">
+      <h3 class="b-h3">Basic card</h3>
+      <p class="b-prose b-mt-1">Ivory surface, hairline border. <code>.b-card</code></p>
+    </div>
+    <div class="b-card b-card--accent b-card--hover">
+      <h3 class="b-h3">Accent + hover</h3>
+      <p class="b-prose b-mt-1">Burgundy left border, lifts on hover. <code>.b-card--accent .b-card--hover</code></p>
+    </div>
+  </div>
+  <div class="b-panel b-mt-3">
+    <p class="b-prose b-center">An ornamented panel with gold corner marks — for profiles, hero statements, framed content. <code>.b-panel</code></p>
+  </div>
+
+  <!-- METRICS & STATS -->
+  <div class="b-section-head"><span class="b-idx">04</span><h2 class="b-h2">Metrics &amp; Stats</h2></div>
+  <div class="demo-block">
+    <div class="demo-label">b-metrics — impact language, à la a champagne back-label</div>
+    <div class="b-metrics">
+      <div class="b-metric"><div class="v">Half a lifetime</div><div class="l">Devoted to the craft</div></div>
+      <div class="b-metric"><div class="v">From zero</div><div class="l">To production</div></div>
+      <div class="b-metric"><div class="v">One person</div><div class="l">Infra to insight</div></div>
+    </div>
+  </div>
+  <div class="b-grid b-grid-4 b-mt-2">
+    <div class="b-stat-card"><div class="v">99.7%</div><div class="b-delta-up">▲ 0.4</div><div class="l">Success rate</div></div>
+    <div class="b-stat-card b-stat-card--warn"><div class="v">38</div><div class="b-delta-down">▲ 12</div><div class="l">Fallbacks</div></div>
+    <div class="b-stat-card b-stat-card--ok"><div class="v">€312</div><div class="b-delta-up">▼ €48</div><div class="l">Daily spend</div></div>
+    <div class="b-stat-card b-stat-card--bad"><div class="v">2</div><div class="l">Blockers</div></div>
+  </div>
+
+  <!-- BUTTONS & BADGES -->
+  <div class="b-section-head"><span class="b-idx">05</span><h2 class="b-h2">Buttons, Badges &amp; Tags</h2></div>
+  <div class="demo-block">
+    <div class="b-flex b-flex-wrap b-gap-2" style="align-items:center;">
+      <button class="b-btn">Primary</button>
+      <button class="b-btn b-btn--ghost">Ghost</button>
+      <button class="b-btn b-btn--gold">Gold</button>
+      <span class="b-badge">Flagship</span>
+      <span class="b-badge b-badge--gold">New</span>
+      <span class="b-badge b-badge--outline">Draft</span>
+    </div>
+    <div class="b-tags b-mt-3">
+      <span class="b-tag">Go</span><span class="b-tag">Python</span><span class="b-tag">BigQuery</span><span class="b-tag">Cloud Run</span><span class="b-tag">Gemini</span>
+    </div>
+    <div class="b-flex b-gap-2 b-mt-3">
+      <span class="b-pill b-pill--hi">Critical</span>
+      <span class="b-pill b-pill--med">Note</span>
+      <span class="b-pill b-pill--lo">Done</span>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="b-section-head"><span class="b-idx">06</span><h2 class="b-h2">Table</h2></div>
+  <div class="demo-block">
+    <table class="b-table">
+      <tr><th>Severity</th><th>Risk</th><th>Mitigation</th></tr>
+      <tr><td><span class="b-pill b-pill--hi">HIGH</span></td><td>Metadata DB single point of failure</td><td>Automated backups; resumable flows</td></tr>
+      <tr><td><span class="b-pill b-pill--med">MED</span></td><td>Double execution at cutover</td><td>Idempotency makes duplicates harmless</td></tr>
+      <tr><td><span class="b-pill b-pill--lo">LOW</span></td><td>Flow / contract drift</td><td>ConnectRPC schemas are source of truth</td></tr>
+    </table>
+  </div>
+
+  <!-- CODE & DIFF -->
+  <div class="b-section-head"><span class="b-idx">07</span><h2 class="b-h2">Code &amp; Diff</h2></div>
+  <div class="demo-block">
+    <pre class="b-pre"><span class="k">func</span> observeVideo(v <span class="k">VideoRef</span>) <span class="k">error</span> {
+    <span class="c">// the queue is the lock — no Redis, no races</span>
+    name := fmt.Sprintf(<span class="s">"obs-%s"</span>, sha1Short(v.ID))
+    <span class="k">return</span> enqueue(name)
+}</pre>
+    <div class="b-note">The deduplication trick that replaced a distributed lock. Annotation via <code>.b-note</code>.</div>
+    <div class="b-diff b-mt-2">
+      <div class="row ctx"><span class="ln">88</span><span class="ln">88</span><span class="src">func save(obs []Observation) error {</span></div>
+      <div class="row del"><span class="ln">89</span><span class="ln"></span><span class="src">-    return db.Exec(insertSQL, obs)</span></div>
+      <div class="row add"><span class="ln"></span><span class="ln">89</span><span class="src">+    tx, _ := db.Begin(ctx)</span></div>
+      <div class="row add"><span class="ln"></span><span class="ln">90</span><span class="src">+    defer tx.Rollback(ctx)</span></div>
+    </div>
+  </div>
+
+  <!-- TIMELINE & LISTS -->
+  <div class="b-section-head"><span class="b-idx">08</span><h2 class="b-h2">Timeline &amp; Lists</h2></div>
+  <div class="b-grid b-grid-2">
+    <div class="demo-block">
+      <div class="demo-label">b-timeline</div>
+      <div class="b-timeline">
+        <div class="b-phase b-phase--done"><h3>Prerequisite <span class="dur">merged</span></h3><p class="b-prose">Idempotency fix landed.</p></div>
+        <div class="b-phase"><h3>Day 1 <span class="dur">~7h</span></h3><p class="b-prose">Server up, flows wrapped.</p></div>
+        <div class="b-phase"><h3>Day 2 <span class="dur">~6h</span></h3><p class="b-prose">Shadow run, cutover.</p></div>
+      </div>
+    </div>
+    <div class="demo-block">
+      <div class="demo-label">b-list · b-numbered</div>
+      <ul class="b-list">
+        <li>Em-dash bullet, editorial feel</li>
+        <li>Comfortable line height</li>
+      </ul>
+      <div class="b-numbered b-mt-2">
+        <div class="item"><p>Numbered serif list with gold numerals.</p></div>
+        <div class="item"><p>Used for principles and competencies.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAR CHART -->
+  <div class="b-section-head"><span class="b-idx">09</span><h2 class="b-h2">Bar Chart</h2></div>
+  <div class="demo-block">
+    <div class="demo-label">b-bars — animates when scrolled into view</div>
+    <div class="b-bars" id="demoBars">
+      <div class="b-bar-row"><div class="b-bar-name">UGC</div><div class="b-bar-track"><div class="b-bar-fill" data-w="92"></div></div><div class="b-bar-val">34.2%</div></div>
+      <div class="b-bar-row"><div class="b-bar-name">Founder</div><div class="b-bar-track"><div class="b-bar-fill" data-w="78"></div></div><div class="b-bar-val">29.1%</div></div>
+      <div class="b-bar-row"><div class="b-bar-name">Demo</div><div class="b-bar-track"><div class="b-bar-fill b-bar-fill--gold" data-w="55"></div></div><div class="b-bar-val">20.5%</div></div>
+      <div class="b-bar-row"><div class="b-bar-name">Templated</div><div class="b-bar-track"><div class="b-bar-fill b-bar-fill--gold" data-w="31"></div></div><div class="b-bar-val">11.6%</div></div>
+    </div>
+  </div>
+
+  <!-- FORMS -->
+  <div class="b-section-head"><span class="b-idx">10</span><h2 class="b-h2">Form Controls</h2></div>
+  <div class="demo-block">
+    <div class="b-grid b-grid-2">
+      <div>
+        <label class="b-label">Threshold <output id="rangeOut" style="color:var(--burgundy);font-family:var(--mono)">0.05</output></label>
+        <input type="range" class="b-range" min="1" max="20" value="5" id="demoRange">
+      </div>
+      <div>
+        <label class="b-label">Project name</label>
+        <input type="text" class="b-input" placeholder="sai-observer">
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION TITLE VARIANTS -->
+  <div class="b-section-title"><span>Centered Section Title</span></div>
+  <p class="b-prose b-center" style="max-width:600px;margin:0 auto;">The <code>.b-section-title</code> bridges a hairline rule — used to separate major page sections.</p>
+
+</div>
+
+<!-- FULL-BLEED BURGUNDY CLOSING -->
+<div class="b-bleed b-mt-6">
+  <div class="b-wide">
+    <div class="b-section-title"><span>Full-Bleed Block</span></div>
+    <div class="b-numbered" style="max-width:620px;margin:0 auto;">
+      <div class="item"><p>The burgundy block extends edge-to-edge while its content respects the page width.</p></div>
+      <div class="item"><p>Used for closings, blockers, calls to action, and core competencies.</p></div>
+      <div class="item"><p>Gold numerals and off-white text invert the palette cleanly.</p></div>
+    </div>
+    <div class="b-closing b-mt-4">
+      <p>"Less is more — and the right typeface says more than a paragraph could."</p>
+      <p class="sig">— the Bollinger theme</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Reveal-on-scroll + bar animation
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        if (e.target.id === 'demoBars') {
+          e.target.querySelectorAll('.b-bar-fill').forEach(b => {
+            requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = b.dataset.w + '%'; }));
+          });
+        }
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.b-reveal, #demoBars').forEach(el => io.observe(el));
+
+  // Range output
+  const r = document.getElementById('demoRange');
+  if (r) r.addEventListener('input', () => { document.getElementById('rangeOut').textContent = (r.value/100).toFixed(2); });
+</script>
+
+</body>
+</html>

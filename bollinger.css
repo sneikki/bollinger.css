@@ -1,0 +1,480 @@
+/* ============================================================================
+   bollinger.css — a universal editorial theme
+   Warm ivory · deep burgundy · classical serif · hillitty luxury
+   ----------------------------------------------------------------------------
+   Drop this stylesheet into any page:
+     <link rel="stylesheet" href="bollinger.css">
+     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+   Then write semantic HTML and reach for the classes below.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: only light;
+
+  /* Surfaces */
+  --bg:            #f5f0e8;   /* page */
+  --bg-deep:       #ebe5da;   /* tag / inset */
+  --bg-light:      #faf7f2;
+  --surface:       #fdfbf7;   /* card / panel */
+
+  /* Ink */
+  --ink:           #1c1714;   /* primary text, headings */
+  --ink-soft:      #3a322b;   /* body */
+  --ink-dim:       #6e635a;   /* secondary */
+  --ink-muted:     #a49889;   /* metadata, captions */
+
+  /* Accents */
+  --burgundy:      #6b1d2a;   /* primary accent */
+  --burgundy-deep: #4e1520;
+  --burgundy-light:#8a2e3e;
+  --gold:          #b8a07a;   /* secondary accent, ornaments */
+  --gold-bright:   #d4b886;
+
+  /* Semantic */
+  --ok:            #4a6b4a;
+  --warn:          #9a7232;
+  --bad:           #6b1d2a;
+
+  /* Lines */
+  --rule:          #d5cdbf;
+  --rule-soft:     #e8e2da;
+
+  /* Code surface (dark, warm) */
+  --code-bg:       #2b2118;
+  --code-fg:       #e8ddc8;
+  --code-comment:  #8a7a64;
+  --code-keyword:  #d4a86a;
+  --code-string:   #a8c49a;
+  --code-fn:       #c98a8a;
+
+  /* Type */
+  --serif:  'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:   'Lato', system-ui, -apple-system, sans-serif;
+  --mono:   'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  /* Rhythm */
+  --measure: 720px;       /* readable line length */
+  --wide:    1060px;      /* gallery / dashboard width */
+  --radius:  3px;
+  --radius-lg: 6px;
+}
+
+/* ----------------------------------------------------------------------------
+   2. RESET + BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  /* gradient background survives forced dark-mode in mobile webviews */
+  background: var(--bg);
+  background-image: linear-gradient(var(--bg), var(--bg));
+}
+
+body {
+  background: var(--bg);
+  background-image: linear-gradient(var(--bg), var(--bg));
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Optional embossed chevron texture — add class="bollinger-texture" to <body> */
+body.bollinger-texture::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+  background-size: 60px 30px;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='30' viewBox='0 0 60 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L60 15 L30 30 L0 15 Z' fill='none' stroke='%231c1714' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+body.bollinger-texture > * { position: relative; z-index: 1; }
+
+a { color: var(--burgundy); text-decoration: none; transition: color .2s, border-color .2s; }
+a:hover { color: var(--burgundy-light); }
+
+::selection { background: rgba(184,160,122,0.3); color: var(--ink); }
+
+/* ----------------------------------------------------------------------------
+   3. LAYOUT
+   -------------------------------------------------------------------------- */
+.b-page  { max-width: var(--measure); margin: 0 auto; padding: 0 2rem; }
+.b-wide  { max-width: var(--wide);    margin: 0 auto; padding: 0 2rem; }
+.b-pad   { padding-top: 3rem; padding-bottom: 3rem; }
+
+.b-stack > * + * { margin-top: 1rem; }
+.b-stack-lg > * + * { margin-top: 2rem; }
+
+.b-grid     { display: grid; gap: 1.25rem; }
+.b-grid-2   { grid-template-columns: repeat(2, 1fr); }
+.b-grid-3   { grid-template-columns: repeat(3, 1fr); }
+.b-grid-4   { grid-template-columns: repeat(4, 1fr); }
+.b-grid-auto{ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+/* ----------------------------------------------------------------------------
+   4. TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.b-display {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.b-display--caps { text-transform: uppercase; letter-spacing: 0.1em; font-weight: 300; }
+
+h1, .b-h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.18; color: var(--ink); letter-spacing: 0.005em; }
+h2, .b-h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.3; color: var(--ink); }
+h3, .b-h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.35; color: var(--ink); }
+
+p  { font-size: 0.95rem; color: var(--ink-soft); }
+.b-lead {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.b-prose { font-family: var(--serif); font-size: 1.05rem; line-height: 1.85; color: var(--ink-soft); }
+.b-prose em, .b-lead em { font-style: italic; color: var(--burgundy); }
+.b-prose strong, .b-lead strong { font-weight: 600; color: var(--ink); }
+
+.b-eyebrow {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+.b-eyebrow--bar { display: inline-flex; align-items: center; gap: 0.75rem; }
+.b-eyebrow--bar::before { content: ''; width: 26px; height: 1.5px; background: var(--gold); }
+
+.b-caption { font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-dim); }
+.b-mono    { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-dim); letter-spacing: 0.02em; }
+.b-muted   { color: var(--ink-muted); }
+.b-center  { text-align: center; }
+
+/* Inline code */
+code, .b-code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--bg-deep);
+  padding: 0.1em 0.4em;
+  border-radius: 2px;
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------------------------
+   5. RULES, ORNAMENTS, DIVIDERS
+   -------------------------------------------------------------------------- */
+.b-rule        { height: 1px; background: var(--rule); border: 0; }
+.b-rule--ink   { height: 2px; background: var(--ink); border: 0; }
+.b-rule--gold  { width: 40px; height: 1px; background: var(--gold); border: 0; margin: 1rem auto; }
+.b-rule--accent{ width: 60px; height: 1px; background: var(--burgundy); border: 0; }
+
+/* Section title: centered text bridging a hairline */
+.b-section-title {
+  text-align: center;
+  position: relative;
+  margin: 3rem 0 2rem;
+}
+.b-section-title::before {
+  content: '';
+  position: absolute; top: 50%; left: 0; right: 0;
+  height: 1px; background: var(--rule);
+}
+.b-section-title > span {
+  position: relative; z-index: 1;
+  background: var(--bg);
+  padding: 0 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+/* Numbered section header (left aligned, gold index) */
+.b-section-head {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.65rem; margin: 2.5rem 0 1rem;
+}
+.b-section-head .b-idx {
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--gold);
+}
+.b-section-head .b-count { margin-left: auto; font-family: var(--mono); font-size: 0.65rem; color: var(--ink-muted); }
+
+/* ----------------------------------------------------------------------------
+   6. CARDS & PANELS
+   -------------------------------------------------------------------------- */
+.b-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+}
+.b-card--hover { transition: border-color .25s, box-shadow .25s, transform .25s; }
+.b-card--hover:hover { border-color: var(--gold); box-shadow: 0 4px 22px rgba(107,29,42,.08); transform: translateY(-2px); }
+.b-card--accent { border-left: 3px solid var(--burgundy); }
+
+/* Ornamented panel — gold corner marks, top-left & bottom-right */
+.b-panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 2.5rem 3rem;
+  position: relative;
+}
+.b-panel::before, .b-panel::after {
+  content: ''; position: absolute; width: 18px; height: 18px;
+  border-color: var(--gold); border-style: solid;
+}
+.b-panel::before { top: 10px; left: 10px;     border-width: 1px 0 0 1px; }
+.b-panel::after  { bottom: 10px; right: 10px;  border-width: 0 1px 1px 0; }
+
+/* Top-accent stat card */
+.b-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--gold);
+  padding: 1rem 1.25rem;
+}
+.b-stat-card--ok   { border-top-color: var(--ok); }
+.b-stat-card--warn { border-top-color: var(--warn); }
+.b-stat-card--bad  { border-top-color: var(--burgundy); }
+.b-stat-card .v { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; line-height: 1.05; color: var(--ink); }
+.b-stat-card .l { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-muted); margin-top: 0.4rem; }
+.b-delta-up   { font-family: var(--mono); font-size: 0.65rem; color: var(--ok); }
+.b-delta-down { font-family: var(--mono); font-size: 0.65rem; color: var(--burgundy); }
+
+/* ----------------------------------------------------------------------------
+   7. METRICS (serif headline + caps label)
+   -------------------------------------------------------------------------- */
+.b-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 1.5rem; }
+.b-metric  { text-align: center; }
+.b-metric .v { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--burgundy); line-height: 1.15; }
+.b-metric .l { font-family: var(--sans); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-muted); margin-top: 0.3rem; }
+
+/* ----------------------------------------------------------------------------
+   8. BUTTONS & BADGES
+   -------------------------------------------------------------------------- */
+.b-btn {
+  display: inline-block;
+  font-family: var(--sans); font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--surface); background: var(--burgundy);
+  border: none; padding: 0.7rem 1.5rem; cursor: pointer;
+  border-radius: 2px; transition: background .25s;
+}
+.b-btn:hover { background: var(--burgundy-light); color: var(--surface); }
+.b-btn--ghost { background: transparent; color: var(--burgundy); border: 1px solid var(--burgundy); }
+.b-btn--ghost:hover { background: var(--burgundy); color: var(--surface); }
+.b-btn--gold { background: var(--gold); color: var(--ink); }
+.b-btn--ok   { background: var(--ok); }
+
+.b-badge {
+  display: inline-block;
+  font-family: var(--sans); font-size: 0.5rem; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--surface); background: var(--burgundy);
+  padding: 0.3rem 0.8rem; border-radius: 2px;
+}
+.b-badge--gold { background: var(--gold); color: var(--ink); }
+.b-badge--outline { background: transparent; color: var(--burgundy); border: 1px solid var(--burgundy); }
+
+/* Tag chip */
+.b-tag {
+  display: inline-block;
+  font-family: var(--sans); font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-dim); background: var(--bg-deep);
+  padding: 0.25rem 0.65rem; border-radius: 2px;
+}
+.b-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* Severity pill */
+.b-pill { font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.08em; padding: 0.18rem 0.55rem; border-radius: 2px; white-space: nowrap; }
+.b-pill--hi  { background: rgba(107,29,42,.12); color: var(--burgundy); }
+.b-pill--med { background: rgba(154,114,50,.13); color: var(--warn); }
+.b-pill--lo  { background: rgba(74,107,74,.12); color: var(--ok); }
+
+/* ----------------------------------------------------------------------------
+   9. TABLES
+   -------------------------------------------------------------------------- */
+.b-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.b-table th {
+  font-family: var(--sans); font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted);
+  text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1.5px solid var(--ink);
+}
+.b-table td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; }
+.b-table tr:last-child td { border-bottom: none; }
+
+/* ----------------------------------------------------------------------------
+   10. CODE BLOCKS & DIFF
+   -------------------------------------------------------------------------- */
+.b-pre {
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: var(--mono); font-size: 0.78rem; line-height: 1.75;
+  padding: 1.15rem 1.4rem; overflow-x: auto; border-radius: var(--radius);
+}
+.b-pre .c { color: var(--code-comment); }
+.b-pre .k { color: var(--code-keyword); }
+.b-pre .s { color: var(--code-string); }
+.b-pre .f { color: var(--code-fn); }
+
+/* Annotation attached to code / diff */
+.b-note {
+  font-family: var(--serif); font-style: italic; font-size: 0.95rem;
+  color: var(--burgundy); padding: 0.5rem 1rem;
+  border-left: 2px solid var(--gold); background: rgba(184,160,122,.07);
+  margin: 0.6rem 0;
+}
+
+/* Diff viewer */
+.b-diff { font-family: var(--mono); font-size: 0.78rem; line-height: 1.85; background: var(--surface); border: 1px solid var(--rule); overflow-x: auto; }
+.b-diff .row { display: grid; grid-template-columns: 44px 44px 1fr; white-space: pre; }
+.b-diff .ln  { color: var(--ink-muted); font-size: 0.65rem; text-align: right; padding: 0 0.5rem; user-select: none; border-right: 1px solid var(--rule); }
+.b-diff .src { padding: 0 1rem; }
+.b-diff .add { background: rgba(74,107,74,.09); }
+.b-diff .add .src { color: #2e4a2e; }
+.b-diff .del { background: rgba(107,29,42,.07); }
+.b-diff .del .src { color: #5e2330; }
+.b-diff .ctx .src { color: var(--ink-dim); }
+.b-diff-head { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-dim); background: var(--bg-deep); border: 1px solid var(--rule); border-bottom: none; padding: 0.55rem 1rem; display: flex; justify-content: space-between; }
+
+/* ----------------------------------------------------------------------------
+   11. TIMELINE
+   -------------------------------------------------------------------------- */
+.b-timeline { position: relative; padding-left: 2.1rem; }
+.b-timeline::before { content: ''; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 1.5px; background: var(--rule); }
+.b-phase { position: relative; padding-bottom: 1.6rem; }
+.b-phase::before { content: ''; position: absolute; left: -1.95rem; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 2px solid var(--burgundy); }
+.b-phase--done::before { background: var(--burgundy); }
+.b-phase h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
+.b-phase .dur { font-family: var(--mono); font-size: 0.68rem; color: var(--gold); margin-left: 0.5rem; }
+
+/* Em-dash bullet list */
+.b-list { list-style: none; }
+.b-list li { font-size: 0.85rem; color: var(--ink-soft); padding-left: 1rem; position: relative; margin-bottom: 0.4rem; line-height: 1.65; }
+.b-list li::before { content: '\2014'; position: absolute; left: 0; color: var(--burgundy); }
+
+/* Numbered serif list (competency style) */
+.b-numbered { counter-reset: bn; }
+.b-numbered .item { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.75rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.b-numbered .item:last-child { border-bottom: none; }
+.b-numbered .item::before { counter-increment: bn; content: counter(bn); font-family: var(--serif); font-size: 1.6rem; font-weight: 300; color: var(--burgundy); }
+.b-numbered .item p { font-family: var(--serif); font-size: 1rem; color: var(--ink-soft); line-height: 1.75; }
+
+/* ----------------------------------------------------------------------------
+   12. FULL-BLEED BURGUNDY BLOCK (for footers / closings / blockers)
+   -------------------------------------------------------------------------- */
+.b-bleed {
+  background: var(--burgundy);
+  color: rgba(255,255,255,0.85);
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  padding: 3.25rem calc(50vw - 50%) 3rem;
+}
+.b-bleed h2, .b-bleed h3 { color: var(--gold); }
+.b-bleed p { color: rgba(255,255,255,0.82); }
+.b-bleed .b-rule { background: rgba(255,255,255,0.15); }
+.b-bleed a { color: var(--gold-bright); }
+
+/* Section title variant inside burgundy */
+.b-bleed .b-section-title::before { background: rgba(255,255,255,0.15); }
+.b-bleed .b-section-title > span { background: var(--burgundy); color: var(--gold); }
+
+/* Numbered list inside burgundy */
+.b-bleed .b-numbered .item { border-bottom-color: rgba(255,255,255,0.12); }
+.b-bleed .b-numbered .item::before { color: var(--gold); }
+.b-bleed .b-numbered .item p { color: rgba(255,255,255,0.8); }
+
+/* Closing statement */
+.b-closing { text-align: center; }
+.b-closing p { font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.85; max-width: 560px; margin: 0 auto 1rem; color: rgba(255,255,255,0.85); }
+.b-closing .sig { font-family: var(--sans); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); font-style: normal; }
+
+/* ----------------------------------------------------------------------------
+   13. FORM CONTROLS (sliders, inputs)
+   -------------------------------------------------------------------------- */
+.b-range { width: 100%; -webkit-appearance: none; appearance: none; height: 2px; background: var(--rule); outline: none; }
+.b-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--burgundy); cursor: pointer; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--burgundy); }
+.b-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--burgundy); cursor: pointer; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--burgundy); }
+
+.b-input, .b-select, .b-textarea {
+  font-family: var(--sans); font-size: 0.9rem; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule);
+  padding: 0.55rem 0.8rem; border-radius: 2px; width: 100%;
+}
+.b-input:focus, .b-select:focus, .b-textarea:focus { outline: none; border-color: var(--burgundy); }
+.b-label { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 0.4rem; }
+
+/* ----------------------------------------------------------------------------
+   14. BAR CHART (CSS-only, animates via .is-visible)
+   -------------------------------------------------------------------------- */
+.b-bars { display: flex; flex-direction: column; gap: 0.85rem; }
+.b-bar-row { display: grid; grid-template-columns: 130px 1fr 60px; gap: 1rem; align-items: center; }
+.b-bar-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-dim); text-align: right; }
+.b-bar-track { height: 22px; background: var(--bg-deep); border-radius: 2px; overflow: hidden; }
+.b-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--burgundy-deep), var(--burgundy-light)); border-radius: 2px; transition: width 1s cubic-bezier(.22,1,.36,1); }
+.b-bar-fill--gold { background: linear-gradient(90deg, var(--gold), var(--gold-bright)); }
+.b-bar-val { font-family: var(--mono); font-size: 0.75rem; color: var(--burgundy); }
+
+/* ----------------------------------------------------------------------------
+   15. HEADER PATTERNS
+   -------------------------------------------------------------------------- */
+.b-header { padding: 4.5rem 0 2.5rem; }
+.b-header--center { text-align: center; }
+.b-header--ruled  { border-bottom: 2px solid var(--ink); }
+
+/* ----------------------------------------------------------------------------
+   16. ANIMATION HELPERS
+   -------------------------------------------------------------------------- */
+@keyframes b-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.b-fade { opacity: 0; animation: b-fade-up .6s ease forwards; }
+.b-fade-1 { animation-delay: .1s; }
+.b-fade-2 { animation-delay: .25s; }
+.b-fade-3 { animation-delay: .4s; }
+.b-fade-4 { animation-delay: .55s; }
+.b-fade-5 { animation-delay: .7s; }
+
+/* Reveal-on-scroll target (toggle .is-visible via IntersectionObserver) */
+.b-reveal { opacity: 0; transform: translateY(15px); transition: opacity .55s ease, transform .55s ease; }
+.b-reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .b-reveal { opacity: 1; transform: none; }
+}
+
+/* ----------------------------------------------------------------------------
+   17. UTILITIES
+   -------------------------------------------------------------------------- */
+.b-mt-0{margin-top:0}.b-mt-1{margin-top:.5rem}.b-mt-2{margin-top:1rem}.b-mt-3{margin-top:1.5rem}.b-mt-4{margin-top:2rem}.b-mt-6{margin-top:3rem}
+.b-mb-0{margin-bottom:0}.b-mb-1{margin-bottom:.5rem}.b-mb-2{margin-bottom:1rem}.b-mb-3{margin-bottom:1.5rem}.b-mb-4{margin-bottom:2rem}
+.b-flex{display:flex}.b-flex-between{display:flex;justify-content:space-between;align-items:center}.b-flex-wrap{flex-wrap:wrap}
+.b-gap-1{gap:.5rem}.b-gap-2{gap:1rem}.b-gap-3{gap:1.5rem}
+.b-accent{color:var(--burgundy)}.b-gold-text{color:var(--gold)}
+
+/* ----------------------------------------------------------------------------
+   18. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .b-page, .b-wide { padding: 0 1.25rem; }
+  .b-panel { padding: 1.75rem 1.5rem; }
+  .b-grid-2, .b-grid-3, .b-grid-4 { grid-template-columns: 1fr; }
+  .b-header { padding: 3rem 0 2rem; }
+  .b-bar-row { grid-template-columns: 100px 1fr 48px; }
+  .b-diff .row { grid-template-columns: 34px 34px 1fr; }
+}
